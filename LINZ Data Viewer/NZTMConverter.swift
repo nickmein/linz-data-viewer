@@ -33,16 +33,16 @@ struct NZTMCoordinate: Equatable, Sendable {
 /// using the official LINZS25002 Transverse Mercator projection series.
 enum NZTMConverter {
     // GRS80 ellipsoid parameters (used by NZGD2000, practically coincident with WGS84 at metre accuracy)
-    private static let semiMajorAxis = 6_378_137.0
-    private static let inverseFlattening = 298.257222101
-    private static let flattening = 1.0 / inverseFlattening
-    private static let eccentricitySquared = 2.0 * flattening - flattening * flattening
+    private nonisolated static let semiMajorAxis = 6_378_137.0
+    private nonisolated static let inverseFlattening = 298.257222101
+    private nonisolated static let flattening = 1.0 / inverseFlattening
+    private nonisolated static let eccentricitySquared = 2.0 * flattening - flattening * flattening
 
     // NZTM2000 projection constants
-    private static let centralMeridianRadians = 173.0 * .pi / 180.0
-    private static let scaleFactor = 0.9996
-    private static let falseEasting = 1_600_000.0
-    private static let falseNorthing = 10_000_000.0
+    private nonisolated static let centralMeridianRadians = 173.0 * .pi / 180.0
+    private nonisolated static let scaleFactor = 0.9996
+    private nonisolated static let falseEasting = 1_600_000.0
+    private nonisolated static let falseNorthing = 10_000_000.0
 
     /// Converts latitude and longitude in decimal degrees to an NZTM2000 coordinate.
     nonisolated static func fromGeographic(latitude: Double, longitude: Double) -> NZTMCoordinate {
